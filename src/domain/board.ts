@@ -20,3 +20,11 @@ export type BoardData = { companies: Company[]; statuses: string[]; tickets: Tic
 export function loadBoard(): { settings: BoardSettings; data: BoardData } {
   return { settings, data };
 }
+
+export function groupTicketsByStatus({ statuses, tickets }: BoardData) {
+  return statuses.map((status) => ({
+    status,
+    label: status.charAt(0).toUpperCase() + status.slice(1).replaceAll("_", " "),
+    tickets: tickets.filter((ticket) => ticket.status === status),
+  }));
+}
